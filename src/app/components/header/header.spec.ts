@@ -36,7 +36,7 @@ describe('Header', () => {
       achievement: { offsetTop: 1000, offsetHeight: 200 },
       contact: { offsetTop: 1200, offsetHeight: 200 },
     };
-    spyOn(document, 'getElementById').and.callFake((id: string) => {
+    jest.spyOn(document, 'getElementById').mockImplementation((id: string) => {
       const el = mockElements[id];
       return el ? (el as any) : null;
     });
@@ -51,7 +51,7 @@ describe('Header', () => {
 
   it('should highlight active navigation item', () => {
     component.activeSection = 'projects';
-    expect(component.isActive('projects')).toBeTrue();
-    expect(component.isActive('home')).toBeFalse();
+    expect(component.isActive('projects')).toBe(true);
+    expect(component.isActive('home')).toBe(false);
   });
 });

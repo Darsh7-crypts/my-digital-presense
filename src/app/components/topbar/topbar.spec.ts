@@ -22,23 +22,23 @@ describe('Topbar', () => {
   });
 
   describe('downloadResume Method', () => {
-    let createElementSpy: jasmine.Spy;
-    let appendChildSpy: jasmine.Spy;
-    let clickSpy: jasmine.Spy;
-    let removeChildSpy: jasmine.Spy;
-    let windowOpenSpy: jasmine.Spy;
-    let consoleLogSpy: jasmine.Spy;
-    let consoleErrorSpy: jasmine.Spy;
+    let createElementSpy: jest.SpyInstance;
+    let appendChildSpy: jest.SpyInstance;
+    let clickSpy: jest.SpyInstance;
+    let removeChildSpy: jest.SpyInstance;
+    let windowOpenSpy: jest.SpyInstance;
+    let consoleLogSpy: jest.SpyInstance;
+    let consoleErrorSpy: jest.SpyInstance;
     let link: any;
 
     beforeEach(() => {
-      link = { click: jasmine.createSpy('click'), style: {}, download: '', href: '' };
-      createElementSpy = spyOn(document, 'createElement').and.returnValue(link);
-      appendChildSpy = spyOn(document.body, 'appendChild');
-      removeChildSpy = spyOn(document.body, 'removeChild');
-      windowOpenSpy = spyOn(window, 'open');
-      consoleLogSpy = spyOn(console, 'log');
-      consoleErrorSpy = spyOn(console, 'error');
+      link = { click: jest.fn(), style: {}, download: '', href: '' };
+      createElementSpy = jest.spyOn(document, 'createElement').mockReturnValue(link);
+      appendChildSpy = jest.spyOn(document.body, 'appendChild').mockImplementation(() => link);
+      removeChildSpy = jest.spyOn(document.body, 'removeChild').mockImplementation(() => link);
+      windowOpenSpy = jest.spyOn(window, 'open').mockReturnValue(null);
+      consoleLogSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
+      consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
     });
 
     it('should create a link and trigger download', () => {
@@ -53,7 +53,9 @@ describe('Topbar', () => {
     });
 
     it('should open resume in new tab if error occurs', () => {
-      appendChildSpy.and.throwError('Test error');
+      appendChildSpy.mockImplementation(() => {
+        throw new Error('Test error');
+      });
       topbar.downloadResume();
       expect(consoleErrorSpy).toHaveBeenCalled();
       expect(windowOpenSpy).toHaveBeenCalledWith('darshan_bopalkar-8007981191.pdf', '_blank');

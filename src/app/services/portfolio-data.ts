@@ -49,7 +49,7 @@ export class PortfolioDataService {
     return [
       {
         id: 1,
-        jobTitle: 'Software Developer Engineer & UI/UX Designer',
+        jobTitle: 'Software Developer Engineer',
         company: 'Siemens Technology and Services PVT LTD',
         subCompany: '', // Empty subCompany for ID 1
         location: 'Bangalore, India',
@@ -226,9 +226,23 @@ export class PortfolioDataService {
         title: 'Vibe Coding Challenge',
         category: 'Awards',
         issuer: 'Vibe',
-        date: '2026',  // Approximate recent year; can adjust
+        date: 'Jan 2026',  // Approximate recent year; can adjust
         icon: '🥇',  // Distinct from  used in other awards; alternatives: 🏆, 🎯, ⚡
         description: `Won the Vibe coding challenge - a intense 4-hour business idea competition addressing Siemens' real-time issues. Built a complete AI-powered HR application using Siemens LLM keys featuring:\n\n• AI Resume Screening (100+ resumes)\n• AI Job Description Generator\n• AI JD-Candidate Matching\n• AI Interview Panel Availability\n• Dark theme & Mobile compliant`,
+      },
+      {
+        id: 6,
+        title: 'AI Catalyst',
+        category: 'Awards',
+        issuer: 'Vibe',
+        date: 'Sept 2026',  // Approximate recent year; can adjust
+        icon: '🥇',  // Distinct from  used in other awards; alternatives: 🏆, 🎯, ⚡
+        description: `Awarded AI Catalyst for championing AI innovation and adoption within the organization.
+            • Designed and delivered 42+ AI agents/skills for engineering and business use cases
+            • Leveraged Ponytail and OKF techniques to optimize prompts and reduce AI token usage across teams
+            • Built multiple custom MCP servers to integrate enterprise tools and enhance developer productivity
+            • Drove scalable AI solutions and reusable frameworks adopted across projects
+            • Contributed to increased AI maturity, efficiency, and automation within the organization`,
       }
 
     ];

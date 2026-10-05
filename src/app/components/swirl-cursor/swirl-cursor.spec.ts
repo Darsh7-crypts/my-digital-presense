@@ -13,42 +13,42 @@ describe('SwirlCursorComponent', () => {
   beforeEach(() => {
     // Create mock WebGL context
     mockGL = {
-      createShader: jasmine.createSpy('createShader').and.returnValue({} as WebGLShader),
-      shaderSource: jasmine.createSpy('shaderSource'),
-      compileShader: jasmine.createSpy('compileShader'),
-      getShaderParameter: jasmine.createSpy('getShaderParameter').and.returnValue(true),
-      getShaderInfoLog: jasmine.createSpy('getShaderInfoLog').and.returnValue(''),
-      createProgram: jasmine.createSpy('createProgram').and.returnValue({} as WebGLProgram),
-      attachShader: jasmine.createSpy('attachShader'),
-      linkProgram: jasmine.createSpy('linkProgram'),
-      getProgramParameter: jasmine.createSpy('getProgramParameter').and.returnValue(true),
-      getProgramInfoLog: jasmine.createSpy('getProgramInfoLog').and.returnValue(''),
-      getActiveUniform: jasmine.createSpy('getActiveUniform').and.returnValue({ name: 'test' }),
-      getUniformLocation: jasmine.createSpy('getUniformLocation').and.returnValue({} as WebGLUniformLocation),
-      useProgram: jasmine.createSpy('useProgram'),
-      createTexture: jasmine.createSpy('createTexture').and.returnValue({} as WebGLTexture),
-      createFramebuffer: jasmine.createSpy('createFramebuffer').and.returnValue({} as WebGLFramebuffer),
-      createBuffer: jasmine.createSpy('createBuffer').and.returnValue({} as WebGLBuffer),
-      bindTexture: jasmine.createSpy('bindTexture'),
-      bindFramebuffer: jasmine.createSpy('bindFramebuffer'),
-      bindBuffer: jasmine.createSpy('bindBuffer'),
-      texParameteri: jasmine.createSpy('texParameteri'),
-      texImage2D: jasmine.createSpy('texImage2D'),
-      framebufferTexture2D: jasmine.createSpy('framebufferTexture2D'),
-      checkFramebufferStatus: jasmine.createSpy('checkFramebufferStatus').and.returnValue(36053), // FRAMEBUFFER_COMPLETE
-      bufferData: jasmine.createSpy('bufferData'),
-      vertexAttribPointer: jasmine.createSpy('vertexAttribPointer'),
-      enableVertexAttribArray: jasmine.createSpy('enableVertexAttribArray'),
-      activeTexture: jasmine.createSpy('activeTexture'),
-      viewport: jasmine.createSpy('viewport'),
-      clear: jasmine.createSpy('clear'),
-      clearColor: jasmine.createSpy('clearColor'),
-      uniform2f: jasmine.createSpy('uniform2f'),
-      uniform1i: jasmine.createSpy('uniform1i'),
-      uniform1f: jasmine.createSpy('uniform1f'),
-      uniform3f: jasmine.createSpy('uniform3f'),
-      drawElements: jasmine.createSpy('drawElements'),
-      getExtension: jasmine.createSpy('getExtension').and.returnValue({ HALF_FLOAT_OES: 36193 }),
+      createShader: jest.fn().mockReturnValue({} as WebGLShader),
+      shaderSource: jest.fn(),
+      compileShader: jest.fn(),
+      getShaderParameter: jest.fn().mockReturnValue(true),
+      getShaderInfoLog: jest.fn().mockReturnValue(''),
+      createProgram: jest.fn().mockReturnValue({} as WebGLProgram),
+      attachShader: jest.fn(),
+      linkProgram: jest.fn(),
+      getProgramParameter: jest.fn().mockReturnValue(true),
+      getProgramInfoLog: jest.fn().mockReturnValue(''),
+      getActiveUniform: jest.fn().mockReturnValue({ name: 'test' }),
+      getUniformLocation: jest.fn().mockReturnValue({} as WebGLUniformLocation),
+      useProgram: jest.fn(),
+      createTexture: jest.fn().mockReturnValue({} as WebGLTexture),
+      createFramebuffer: jest.fn().mockReturnValue({} as WebGLFramebuffer),
+      createBuffer: jest.fn().mockReturnValue({} as WebGLBuffer),
+      bindTexture: jest.fn(),
+      bindFramebuffer: jest.fn(),
+      bindBuffer: jest.fn(),
+      texParameteri: jest.fn(),
+      texImage2D: jest.fn(),
+      framebufferTexture2D: jest.fn(),
+      checkFramebufferStatus: jest.fn().mockReturnValue(36053), // FRAMEBUFFER_COMPLETE
+      bufferData: jest.fn(),
+      vertexAttribPointer: jest.fn(),
+      enableVertexAttribArray: jest.fn(),
+      activeTexture: jest.fn(),
+      viewport: jest.fn(),
+      clear: jest.fn(),
+      clearColor: jest.fn(),
+      uniform2f: jest.fn(),
+      uniform1i: jest.fn(),
+      uniform1f: jest.fn(),
+      uniform3f: jest.fn(),
+      drawElements: jest.fn(),
+      getExtension: jest.fn().mockReturnValue({ HALF_FLOAT_OES: 36193 }),
       // WebGL constants
       VERTEX_SHADER: 35633,
       FRAGMENT_SHADER: 35632,
@@ -81,7 +81,7 @@ describe('SwirlCursorComponent', () => {
 
     // Create mock canvas
     mockCanvas = {
-      getContext: jasmine.createSpy('getContext').and.returnValue(mockGL),
+      getContext: jest.fn().mockReturnValue(mockGL),
       width: 800,
       height: 600,
       style: {
@@ -93,11 +93,11 @@ describe('SwirlCursorComponent', () => {
     // Mock global objects
     Object.defineProperty(window, 'innerWidth', { value: 800, writable: true });
     Object.defineProperty(window, 'innerHeight', { value: 600, writable: true });
-    spyOn(window, 'requestAnimationFrame').and.callFake((callback: FrameRequestCallback) => {
+    jest.spyOn(window, 'requestAnimationFrame').mockImplementation((callback: FrameRequestCallback) => {
       setTimeout(callback, 16);
       return 1;
     });
-    spyOn(window, 'cancelAnimationFrame');
+    jest.spyOn(window, 'cancelAnimationFrame');
   });
 
   beforeEach(async () => {
@@ -122,11 +122,11 @@ describe('SwirlCursorComponent', () => {
 
   describe('Initialization', () => {
     it('should initialize WebGL context successfully', () => {
-      spyOn(component as any, 'initPointers');
-      spyOn(component as any, 'initShaders');
-      spyOn(component as any, 'initFramebuffers');
-      spyOn(component as any, 'initBlit');
-      spyOn(component as any, '_update');
+      jest.spyOn(component as any, 'initPointers').mockImplementation(() => {});
+      jest.spyOn(component as any, 'initShaders').mockImplementation(() => {});
+      jest.spyOn(component as any, 'initFramebuffers').mockImplementation(() => {});
+      jest.spyOn(component as any, 'initBlit').mockImplementation(() => {});
+      jest.spyOn(component as any, '_update').mockImplementation(() => {});
 
       component.ngAfterViewInit();
 
@@ -139,11 +139,11 @@ describe('SwirlCursorComponent', () => {
     });
 
     it('should set canvas dimensions to window size', () => {
-      spyOn(component as any, 'initPointers');
-      spyOn(component as any, 'initShaders');
-      spyOn(component as any, 'initFramebuffers');
-      spyOn(component as any, 'initBlit');
-      spyOn(component as any, '_update');
+      jest.spyOn(component as any, 'initPointers').mockImplementation(() => {});
+      jest.spyOn(component as any, 'initShaders').mockImplementation(() => {});
+      jest.spyOn(component as any, 'initFramebuffers').mockImplementation(() => {});
+      jest.spyOn(component as any, 'initBlit').mockImplementation(() => {});
+      jest.spyOn(component as any, '_update').mockImplementation(() => {});
 
       component.ngAfterViewInit();
 
@@ -154,55 +154,56 @@ describe('SwirlCursorComponent', () => {
     });
 
     it('should add global event listeners', () => {
-      spyOn(document, 'addEventListener');
-      spyOn(window, 'addEventListener');
-      spyOn(component as any, 'initPointers');
-      spyOn(component as any, 'initShaders');
-      spyOn(component as any, 'initFramebuffers');
-      spyOn(component as any, 'initBlit');
-      spyOn(component as any, '_update');
+      jest.spyOn(document, 'addEventListener').mockImplementation(() => {});
+      jest.spyOn(window, 'addEventListener').mockImplementation(() => {});
+      jest.spyOn(component as any, 'initPointers').mockImplementation(() => {});
+      jest.spyOn(component as any, 'initShaders').mockImplementation(() => {});
+      jest.spyOn(component as any, 'initFramebuffers').mockImplementation(() => {});
+      jest.spyOn(component as any, 'initBlit').mockImplementation(() => {});
+      jest.spyOn(component as any, '_update').mockImplementation(() => {});
 
       component.ngAfterViewInit();
 
-      expect(document.addEventListener).toHaveBeenCalledWith('mousemove', jasmine.any(Function));
-      expect(document.addEventListener).toHaveBeenCalledWith('touchmove', jasmine.any(Function));
-      expect(document.addEventListener).toHaveBeenCalledWith('mousedown', jasmine.any(Function));
-      expect(document.addEventListener).toHaveBeenCalledWith('touchstart', jasmine.any(Function));
-      expect(document.addEventListener).toHaveBeenCalledWith('mouseleave', jasmine.any(Function));
-      expect(document.addEventListener).toHaveBeenCalledWith('touchend', jasmine.any(Function));
-      expect(window.addEventListener).toHaveBeenCalledWith('resize', jasmine.any(Function));
+      expect(document.addEventListener).toHaveBeenCalledWith('mousemove', expect.any(Function));
+      expect(document.addEventListener).toHaveBeenCalledWith('touchmove', expect.any(Function));
+      expect(document.addEventListener).toHaveBeenCalledWith('mousedown', expect.any(Function));
+      expect(document.addEventListener).toHaveBeenCalledWith('touchstart', expect.any(Function));
+      expect(document.addEventListener).toHaveBeenCalledWith('mouseleave', expect.any(Function));
+      expect(document.addEventListener).toHaveBeenCalledWith('touchend', expect.any(Function));
+      expect(window.addEventListener).toHaveBeenCalledWith('resize', expect.any(Function));
     });
   });
 
   describe('Cleanup', () => {
     it('should remove event listeners and cancel animation frame on destroy', () => {
-      spyOn(document, 'removeEventListener');
-      spyOn(window, 'removeEventListener');
+      jest.spyOn(document, 'removeEventListener').mockImplementation(() => {});
+      jest.spyOn(window, 'removeEventListener').mockImplementation(() => {});
 
       component.ngOnDestroy();
 
-      expect(document.removeEventListener).toHaveBeenCalledWith('mousemove', jasmine.any(Function));
-      expect(document.removeEventListener).toHaveBeenCalledWith('touchmove', jasmine.any(Function));
-      expect(document.removeEventListener).toHaveBeenCalledWith('mousedown', jasmine.any(Function));
-      expect(document.removeEventListener).toHaveBeenCalledWith('touchstart', jasmine.any(Function));
-      expect(document.removeEventListener).toHaveBeenCalledWith('mouseleave', jasmine.any(Function));
-      expect(document.removeEventListener).toHaveBeenCalledWith('touchend', jasmine.any(Function));
-      expect(window.removeEventListener).toHaveBeenCalledWith('resize', jasmine.any(Function));
+      expect(document.removeEventListener).toHaveBeenCalledWith('mousemove', expect.any(Function));
+      expect(document.removeEventListener).toHaveBeenCalledWith('touchmove', expect.any(Function));
+      expect(document.removeEventListener).toHaveBeenCalledWith('mousedown', expect.any(Function));
+      expect(document.removeEventListener).toHaveBeenCalledWith('touchstart', expect.any(Function));
+      expect(document.removeEventListener).toHaveBeenCalledWith('mouseleave', expect.any(Function));
+      expect(document.removeEventListener).toHaveBeenCalledWith('touchend', expect.any(Function));
+      expect(window.removeEventListener).toHaveBeenCalledWith('resize', expect.any(Function));
       expect(window.cancelAnimationFrame).toHaveBeenCalled();
     });
   });
 
   describe('WebGL Context', () => {
     it('should try WebGL2 first, then fallback to WebGL1', () => {
-      const getContextSpy = jasmine.createSpy('getContext')
-        .and.returnValues(null, mockGL); // First call returns null (WebGL2), second returns WebGL1
+      const getContextSpy = jest.fn()
+        .mockReturnValueOnce(null)
+        .mockReturnValueOnce(mockGL); // First call returns null (WebGL2), second returns WebGL1
 
       const canvas = { getContext: getContextSpy } as any;
       
       const result = (component as any)._getWebGLContext(canvas);
 
-      expect(getContextSpy).toHaveBeenCalledWith('webgl2', jasmine.any(Object));
-      expect(getContextSpy).toHaveBeenCalledWith('webgl', jasmine.any(Object));
+      expect(getContextSpy).toHaveBeenCalledWith('webgl2', expect.any(Object));
+      expect(getContextSpy).toHaveBeenCalledWith('webgl', expect.any(Object));
       expect(result.gl).toBe(mockGL);
     });
 
@@ -237,8 +238,8 @@ describe('SwirlCursorComponent', () => {
     });
 
     it('should throw error if shader compilation fails', () => {
-      (mockGL.getShaderParameter as jasmine.Spy).and.returnValue(false);
-      (mockGL.getShaderInfoLog as jasmine.Spy).and.returnValue('Compilation error');
+      (mockGL.getShaderParameter as jest.Mock).mockReturnValue(false);
+      (mockGL.getShaderInfoLog as jest.Mock).mockReturnValue('Compilation error');
 
       expect(() => {
         (component as any).compileShader(mockGL.VERTEX_SHADER, 'invalid shader');
@@ -374,7 +375,7 @@ describe('SwirlCursorComponent', () => {
 
     it('should handle touch start events', () => {
       const touchEvent = {
-        preventDefault: jasmine.createSpy('preventDefault'),
+        preventDefault: jest.fn(),
         targetTouches: [
           { identifier: 1, pageX: 100, pageY: 150 }
         ]
@@ -394,7 +395,7 @@ describe('SwirlCursorComponent', () => {
       (component as any)._pointers[0].down = true;
       
       const touchEvent = {
-        preventDefault: jasmine.createSpy('preventDefault'),
+        preventDefault: jest.fn(),
         targetTouches: [
           { pageX: 200, pageY: 250 }
         ]
@@ -428,7 +429,7 @@ describe('SwirlCursorComponent', () => {
   describe('Canvas Resizing', () => {
     beforeEach(() => {
       (component as any)._gl = mockGL;
-      spyOn(component as any, 'initFramebuffers');
+      jest.spyOn(component as any, 'initFramebuffers').mockImplementation(() => {});
     });
 
     it('should resize canvas when window dimensions change', () => {
@@ -454,7 +455,7 @@ describe('SwirlCursorComponent', () => {
     });
 
     it('should handle resize events', () => {
-      spyOn(component as any, 'resizeCanvas');
+      jest.spyOn(component as any, 'resizeCanvas').mockImplementation(() => {});
       
       (component as any).onResize();
       
@@ -466,7 +467,7 @@ describe('SwirlCursorComponent', () => {
     beforeEach(() => {
       (component as any)._gl = mockGL;
       (component as any)._splatProgram = {
-        bind: jasmine.createSpy('bind'),
+        bind: jest.fn(),
         uniforms: {
           'uTarget': {},
           'aspectRatio': {},
@@ -478,14 +479,14 @@ describe('SwirlCursorComponent', () => {
       (component as any)._velocity = {
         read: [{}, {}, 0],
         write: [{}, {}, 1],
-        swap: jasmine.createSpy('swap')
+        swap: jest.fn()
       };
       (component as any)._density = {
         read: [{}, {}, 2],
         write: [{}, {}, 3],
-        swap: jasmine.createSpy('swap')
+        swap: jest.fn()
       };
-      (component as any)._blit = jasmine.createSpy('_blit');
+      (component as any)._blit = jest.fn();
       (component as any)._config = { SPLAT_RADIUS: 0.004 };
     });
 
@@ -503,8 +504,17 @@ describe('SwirlCursorComponent', () => {
     });
 
     it('should generate multiple splats', () => {
-      spyOn(component as any, 'splat');
-      spyOn(Math, 'random').and.returnValues(0.5, 0.3, 0.8, 0.2, 0.6, 0.4, 0.1, 0.9, 0.7);
+      jest.spyOn(component as any, 'splat').mockImplementation(() => {});
+      jest.spyOn(Math, 'random')
+        .mockReturnValueOnce(0.5)
+        .mockReturnValueOnce(0.3)
+        .mockReturnValueOnce(0.8)
+        .mockReturnValueOnce(0.2)
+        .mockReturnValueOnce(0.6)
+        .mockReturnValueOnce(0.4)
+        .mockReturnValueOnce(0.1)
+        .mockReturnValueOnce(0.9)
+        .mockReturnValueOnce(0.7);
       
       (component as any).multipleSplats(2);
       
@@ -531,8 +541,8 @@ describe('SwirlCursorComponent', () => {
 
     it('should handle shader compilation errors', () => {
       (component as any)._gl = mockGL;
-      (mockGL.getShaderParameter as jasmine.Spy).and.returnValue(false);
-      (mockGL.getShaderInfoLog as jasmine.Spy).and.returnValue('Shader compilation failed');
+      (mockGL.getShaderParameter as jest.Mock).mockReturnValue(false);
+      (mockGL.getShaderInfoLog as jest.Mock).mockReturnValue('Shader compilation failed');
       
       expect(() => {
         (component as any).compileShader(mockGL.VERTEX_SHADER, 'invalid shader');

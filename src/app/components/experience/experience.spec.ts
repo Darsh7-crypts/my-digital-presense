@@ -46,25 +46,25 @@ describe('Experience', () => {
   describe('toggleAccordion', () => {
     it('should expand and collapse job details', () => {
       component.toggleAccordion(1);
-      expect(component.isExpanded(1)).toBeTrue();
+      expect(component.isExpanded(1)).toBe(true);
       component.toggleAccordion(1);
-      expect(component.isExpanded(1)).toBeFalse();
+      expect(component.isExpanded(1)).toBe(false);
     });
     it('should collapse previous job when new job is expanded', () => {
       component.toggleAccordion(1);
       component.toggleAccordion(2);
-      expect(component.isExpanded(1)).toBeFalse();
-      expect(component.isExpanded(2)).toBeTrue();
+      expect(component.isExpanded(1)).toBe(false);
+      expect(component.isExpanded(2)).toBe(true);
     });
   });
 
   describe('isExpanded', () => {
     it('should return true if job is expanded', () => {
       component.toggleAccordion(1);
-      expect(component.isExpanded(1)).toBeTrue();
+      expect(component.isExpanded(1)).toBe(true);
     });
     it('should return false if job is not expanded', () => {
-      expect(component.isExpanded(2)).toBeFalse();
+      expect(component.isExpanded(2)).toBe(false);
     });
   });
 });

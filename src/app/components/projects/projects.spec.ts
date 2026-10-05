@@ -43,7 +43,7 @@ describe('Projects', () => {
   });
 
   it('should update slider settings on resize', () => {
-    spyOn(component, 'updateSliderSettings');
+    jest.spyOn(component, 'updateSliderSettings');
     component.onResize({});
     expect(component.updateSliderSettings).toHaveBeenCalled();
   });
@@ -71,8 +71,8 @@ describe('Projects', () => {
   it('should handle swipe left and right', () => {
     component["_touchStartX"] = 100;
     component["_touchEndX"] = 30;
-    spyOn(component, 'nextProject');
-    spyOn(component, 'previousProject');
+    jest.spyOn(component, 'nextProject');
+    jest.spyOn(component, 'previousProject');
     (component as any)._handleSwipe();
     expect(component.nextProject).toHaveBeenCalled();
     component["_touchEndX"] = 170;
@@ -91,8 +91,8 @@ describe('Projects', () => {
 
   it('should check if project is expanded', () => {
     component.expandedProject = 2;
-    expect(component.isExpanded(2)).toBeTrue();
-    expect(component.isExpanded(1)).toBeFalse();
+    expect(component.isExpanded(2)).toBe(true);
+    expect(component.isExpanded(1)).toBe(false);
   });
 
   it('should start and stop autoplay', fakeAsync(() => {

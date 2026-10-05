@@ -22,9 +22,9 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
     app.ngOnInit();
-    expect(app.isLoading).toBeTrue();
+    expect(app.isLoading).toBe(true);
     setTimeout(() => {
-      expect(app.isLoading).toBeFalse();
+      expect(app.isLoading).toBe(false);
       done();
     }, 1600);
   });
@@ -32,24 +32,24 @@ describe('App', () => {
   it('should show scroll button when scrolled more than 300px', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
-    spyOnProperty(window, 'pageYOffset', 'get').and.returnValue(350);
+    Object.defineProperty(window, 'pageYOffset', { configurable: true, value: 350 });
     app.onWindowScroll();
-    expect(app.showScrollButton).toBeTrue();
+    expect(app.showScrollButton).toBe(true);
   });
 
   it('should hide scroll button when scrolled less than 300px', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
-    spyOnProperty(window, 'pageYOffset', 'get').and.returnValue(100);
+    Object.defineProperty(window, 'pageYOffset', { configurable: true, value: 100 });
     app.onWindowScroll();
-    expect(app.showScrollButton).toBeFalse();
+    expect(app.showScrollButton).toBe(false);
   });
 
   it('should scroll to section if element exists', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
-    const mockElement = { scrollIntoView: jasmine.createSpy('scrollIntoView') };
-    spyOn(document, 'getElementById').and.returnValue(mockElement as any);
+    const mockElement = { scrollIntoView: jest.fn() };
+    jest.spyOn(document, 'getElementById').mockReturnValue(mockElement as any);
     app.scrollToSection('sectionId');
     expect(mockElement.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
   });
@@ -57,14 +57,14 @@ describe('App', () => {
   it('should not throw if section element does not exist', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
-    spyOn(document, 'getElementById').and.returnValue(null);
+    jest.spyOn(document, 'getElementById').mockReturnValue(null);
     expect(() => app.scrollToSection('missingId')).not.toThrow();
   });
 
   it('should not throw when scrollToTop is called', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;
-    spyOn(window, 'scrollTo');
+    jest.spyOn(window, 'scrollTo').mockImplementation(() => {});
     expect(() => app.scrollToTop()).not.toThrow();
   });
 

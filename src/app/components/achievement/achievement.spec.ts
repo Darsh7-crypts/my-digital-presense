@@ -6,7 +6,7 @@ import { PortfolioDataService, Achievement as AchievementType } from '../../serv
 describe('Achievement', () => {
   let component: Achievement;
   let fixture: ComponentFixture<Achievement>;
-  let mockPortfolioDataService: jasmine.SpyObj<PortfolioDataService>;
+  let mockPortfolioDataService: jest.Mocked<PortfolioDataService>;
 
   const mockAchievements: AchievementType[] = [
     { id: 1, title: 'Award 1', description: 'Desc 1', icon: 'icon1', category: 'Awards' },
@@ -15,8 +15,9 @@ describe('Achievement', () => {
   ];
 
   beforeEach(async () => {
-    mockPortfolioDataService = jasmine.createSpyObj('PortfolioDataService', ['getAchievements']);
-    mockPortfolioDataService.getAchievements.and.returnValue(mockAchievements);
+    mockPortfolioDataService = {
+      getAchievements: jest.fn().mockReturnValue(mockAchievements),
+    } as unknown as jest.Mocked<PortfolioDataService>;
 
     await TestBed.configureTestingModule({
       imports: [Achievement],
@@ -48,8 +49,8 @@ describe('Achievement', () => {
 
   it('should filter achievements by category', () => {
     const awards = component.getAchievementsByCategory('Awards');
-    expect(awards.every(a => a.category === 'Awards')).toBeTrue();
+    expect(awards.every(a => a.category === 'Awards')).toBe(true);
     const leadership = component.getAchievementsByCategory('Leadership');
-    expect(leadership.every(a => a.category === 'Leadership')).toBeTrue();
+    expect(leadership.every(a => a.category === 'Leadership')).toBe(true);
   });
 });

@@ -65,8 +65,8 @@ describe('Home', () => {
   });
 
   it('should start typewriter and cursor animations on init', () => {
-    spyOn(component as any, '_startTypewriterAnimation');
-    spyOn(component as any, '_startCursorAnimation');
+    jest.spyOn(component as any, '_startTypewriterAnimation');
+    jest.spyOn(component as any, '_startCursorAnimation');
     
     component.ngOnInit();
     
@@ -78,7 +78,7 @@ describe('Home', () => {
     (component as any)._typewriterInterval = setInterval(() => {}, 100);
     (component as any)._cursorInterval = setInterval(() => {}, 500);
     
-    spyOn(window, 'clearInterval');
+    jest.spyOn(window, 'clearInterval');
     
     component.ngOnDestroy();
     
