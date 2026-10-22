@@ -52,5 +52,11 @@
     "jest-preset-angular": "^15.0.0",
     "@angular/platform-browser-dynamic": "20.1.4",
     "typescript": "~5.8.2"
+  },
+  "overrides": {
+    "@angular-devkit/build-angular": {
+      "jest": "$jest",
+      "jest-environment-jsdom": "$jest-environment-jsdom"
+    }
   }
 }

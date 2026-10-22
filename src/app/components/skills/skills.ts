@@ -32,6 +32,7 @@ export class Skills {
       icon: '🌐',
       skills: [
         { name: 'Angular', category: 'frontend', icon: '🅰️' },
+        { name: 'Python', category: 'frontend', icon: '🐍' },
         { name: 'Micro-Frontend Architecture', category: 'frontend', icon: '🏗️' },
         { name: 'TypeScript', category: 'frontend', icon: '📘' },
         { name: 'JavaScript', category: 'frontend', icon: '🟨' },
@@ -52,9 +53,12 @@ export class Skills {
         { name: 'GitHub Copilot', category: 'ai', icon: '🚀' },
         { name: 'Prompt Engineering', category: 'ai', icon: '✨' },
         { name: 'Context Engineering', category: 'ai', icon: '📄' },
+        { name: 'LangChain', category: 'ai', icon: '🔗' },
+        { name: 'TOON', category: 'tools', icon: '🛠️' },
+        { name: 'Ponytail', category: 'tools', icon: '🛠️' },
+        { name: 'OKF', category: 'tools', icon: '🛠️' },
       ]
     },
-
     {
       title: 'Design & UX',
       icon: '🎨',
