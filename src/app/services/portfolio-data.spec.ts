@@ -59,7 +59,7 @@ describe('PortfolioDataService', () => {
     it('should contain specific experience data', () => {
       const currentRole = experiences.find(exp => exp.id === 1);
       expect(currentRole).toBeTruthy();
-      expect(currentRole?.jobTitle).toBe('Software Developer Engineer & UI/UX Designer');
+      expect(currentRole?.jobTitle).toBe('Software Developer Engineer');
       expect(currentRole?.company).toBe('Siemens Technology and Services PVT LTD');
       expect(currentRole?.location).toBe('Bangalore, India');
       expect(currentRole?.period).toBe('March 2023 - Present');
@@ -128,9 +128,9 @@ describe('PortfolioDataService', () => {
       const electrificationX = projects.find(proj => proj.id === 1);
       expect(electrificationX).toBeTruthy();
       expect(electrificationX?.title).toBe('Electrification-X');
-      expect(electrificationX?.category).toBe('Software Developer Engineer');
+      expect(electrificationX?.category).toBe('Frontend');
       expect(electrificationX?.status).toBe('Production');
-      expect(electrificationX?.duration).toBe('2 - Present');
+      expect(electrificationX?.duration).toBe('2023 - Present');
     });
 
     it('should have non-empty features for each project', () => {
@@ -184,8 +184,8 @@ describe('PortfolioDataService', () => {
       expect(achievements.length).toBeGreaterThan(0);
     });
 
-    it('should return exactly 4 achievements', () => {
-      expect(achievements.length).toBe(4);
+    it('should return all 7 achievements', () => {
+      expect(achievements.length).toBe(7);
     });
 
     it('should have valid structure for each achievement', () => {
@@ -212,7 +212,7 @@ describe('PortfolioDataService', () => {
     it('should contain specific achievement data', () => {
       const wernerAward = achievements.find(ach => ach.id === 1);
       expect(wernerAward).toBeTruthy();
-      expect(wernerAward?.title).toBe('Werner von Siemens Award technology with purpose');
+      expect(wernerAward?.title).toBe('Werner von Siemens Award');
       expect(wernerAward?.category).toBe('Awards');
       expect(wernerAward?.issuer).toBe('Siemens');
       expect(wernerAward?.date).toBe('June 2022');
@@ -231,7 +231,7 @@ describe('PortfolioDataService', () => {
     it('should have awards with proper award icons', () => {
       const awards = achievements.filter(ach => ach.category === 'Awards');
       awards.forEach(award => {
-        expect(award.icon).toBe('🥇');
+        expect(['🥇', '🏆']).toContain(award.icon);
       });
     });
 

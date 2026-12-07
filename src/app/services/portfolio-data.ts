@@ -222,7 +222,7 @@ export class PortfolioDataService {
               - Established a structured process for backlog grooming.`
       },
       {
-        id: 5,
+        id: 6,
         title: 'Vibe Coding Challenge',
         category: 'Awards',
         issuer: 'Vibe',
@@ -231,7 +231,7 @@ export class PortfolioDataService {
         description: `Won the Vibe coding challenge - a intense 4-hour business idea competition addressing Siemens' real-time issues. Built a complete AI-powered HR application using Siemens LLM keys featuring:\n\n• AI Resume Screening (100+ resumes)\n• AI Job Description Generator\n• AI JD-Candidate Matching\n• AI Interview Panel Availability\n• Dark theme & Mobile compliant`,
       },
       {
-        id: 6,
+        id: 7,
         title: 'AI Catalyst',
         category: 'Awards',
         issuer: 'Vibe',

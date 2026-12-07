@@ -49,6 +49,7 @@ export class Skills {
       skills: [
         { name: 'GenAI Development', category: 'ai', icon: '🧠' },
         { name: 'Siemens LLM Integration', category: 'ai', icon: '🔗' },
+        { name: 'RAG (Retrieval-Augmented Generation)', category: 'ai', icon: '💬' },
         { name: 'Multi-Agent Systems', category: 'ai', icon: '🤝' },
         { name: 'GitHub Copilot', category: 'ai', icon: '🚀' },
         { name: 'Prompt Engineering', category: 'ai', icon: '✨' },
@@ -80,6 +81,8 @@ export class Skills {
         { name: 'PostgreSQL', category: 'database', icon: '🐘' },
         { name: 'Git', category: 'tools', icon: '📁' },
         { name: 'VS Code', category: 'tools', icon: '💻' },
+        { name: 'Docker', category: 'tools', icon: '🐳' },
+        { name: 'Swagger', category: 'tools', icon: '📄' }
       ]
     },
     {
