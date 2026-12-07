@@ -526,7 +526,6 @@ describe('SwirlCursorComponent', () => {
   describe('Configuration', () => {
     it('should have default fluid configuration', () => {
       const config = (component as any)._config;
-      
       expect(config.TEXTURE_DOWNSAMPLE).toBe(1);
       expect(config.DENSITY_DISSIPATION).toBe(0.98);
       expect(config.VELOCITY_DISSIPATION).toBe(0.99);
