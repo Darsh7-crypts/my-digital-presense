@@ -532,7 +532,7 @@ describe('SwirlCursorComponent', () => {
       expect(config.VELOCITY_DISSIPATION).toBe(0.99);
       expect(config.PRESSURE_DISSIPATION).toBe(0.8);
       expect(config.PRESSURE_ITERATIONS).toBe(25);
-      expect(config._curl).toBe(28);
+      expect(config.curl).toBe(28);
       expect(config.SPLAT_RADIUS).toBe(0.004);
     });
   });

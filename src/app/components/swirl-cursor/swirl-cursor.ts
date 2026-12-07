@@ -6,7 +6,7 @@ interface Fluid_config {
   VELOCITY_DISSIPATION: number;
   PRESSURE_DISSIPATION: number;
   PRESSURE_ITERATIONS: number;
-  _curl: number;
+  curl: number;
   SPLAT_RADIUS: number;
 }
 
@@ -86,7 +86,7 @@ export class SwirlCursorComponent implements AfterViewInit, OnDestroy {
     VELOCITY_DISSIPATION: 0.99,
     PRESSURE_DISSIPATION: 0.8,
     PRESSURE_ITERATIONS: 25,
-    _curl: 28,
+    curl: 28,
     SPLAT_RADIUS: 0.004
   };
 
@@ -99,7 +99,7 @@ export class SwirlCursorComponent implements AfterViewInit, OnDestroy {
   private _splatProgram: GLProgram | null = null;
   private _advectionProgram: GLProgram | null = null;
   private _divergenceProgram: GLProgram | null = null;
-  private _curlProgram: GLProgram | null = null;
+  private curlProgram: GLProgram | null = null;
   private _vorticityProgram: GLProgram | null = null;
   private _pressureProgram: GLProgram | null = null;
   private _gradienSubtractProgram: GLProgram | null = null;
@@ -110,7 +110,7 @@ export class SwirlCursorComponent implements AfterViewInit, OnDestroy {
   private _density: DoubleFBO | null = null;
   private _velocity: DoubleFBO | null = null;
   private _divergence: FBO | null = null;
-  private _curl: FBO | null = null;
+  private curl: FBO | null = null;
   private _pressure: DoubleFBO | null = null;
   
   private _lastTime: number = Date.now();
@@ -467,7 +467,7 @@ export class SwirlCursorComponent implements AfterViewInit, OnDestroy {
       }
     `);
 
-    const _curlShader = this.compileShader(gl.FRAGMENT_SHADER, `
+    const curlShader = this.compileShader(gl.FRAGMENT_SHADER, `
       precision highp float;
       precision mediump sampler2D;
 
@@ -496,16 +496,16 @@ export class SwirlCursorComponent implements AfterViewInit, OnDestroy {
       varying vec2 vT;
       varying vec2 vB;
       uniform sampler2D uVelocity;
-      uniform sampler2D u_curl;
-      uniform float _curl;
+      uniform sampler2D ucurl;
+      uniform float curl;
       uniform float dt;
 
       void main () {
-          float T = texture2D(u_curl, vT).x;
-          float B = texture2D(u_curl, vB).x;
-          float C = texture2D(u_curl, vUv).x;
+          float T = texture2D(ucurl, vT).x;
+          float B = texture2D(ucurl, vB).x;
+          float C = texture2D(ucurl, vUv).x;
           vec2 force = vec2(abs(T) - abs(B), 0.0);
-          force *= 1.0 / length(force + 0.00001) * _curl * C;
+          force *= 1.0 / length(force + 0.00001) * curl * C;
           vec2 vel = texture2D(uVelocity, vUv).xy;
           gl_FragColor = vec4(vel + force * dt, 0.0, 1.0);
       }
@@ -573,7 +573,7 @@ export class SwirlCursorComponent implements AfterViewInit, OnDestroy {
     this._splatProgram = new GLProgram(gl, baseVertexShader, splatShader);
     this._advectionProgram = new GLProgram(gl, baseVertexShader, this._ext!.supportLinearFiltering ? advectionShader : advectionManualFilteringShader);
     this._divergenceProgram = new GLProgram(gl, baseVertexShader, divergenceShader);
-    this._curlProgram = new GLProgram(gl, baseVertexShader, _curlShader);
+    this.curlProgram = new GLProgram(gl, baseVertexShader, curlShader);
     this._vorticityProgram = new GLProgram(gl, baseVertexShader, vorticityShader);
     this._pressureProgram = new GLProgram(gl, baseVertexShader, pressureShader);
     this._gradienSubtractProgram = new GLProgram(gl, baseVertexShader, gradientSubtractShader);
@@ -596,7 +596,7 @@ export class SwirlCursorComponent implements AfterViewInit, OnDestroy {
     this._density = this.createDoubleFBO(2, this._textureWidth, this._textureHeight, rgba.internalFormat, rgba.format, texType, this._ext!.supportLinearFiltering ? gl.LINEAR : gl.NEAREST);
     this._velocity = this.createDoubleFBO(0, this._textureWidth, this._textureHeight, rg.internalFormat, rg.format, texType, this._ext!.supportLinearFiltering ? gl.LINEAR : gl.NEAREST);
     this._divergence = this.createFBO(4, this._textureWidth, this._textureHeight, r.internalFormat, r.format, texType, gl.NEAREST);
-    this._curl = this.createFBO(5, this._textureWidth, this._textureHeight, r.internalFormat, r.format, texType, gl.NEAREST);
+    this.curl = this.createFBO(5, this._textureWidth, this._textureHeight, r.internalFormat, r.format, texType, gl.NEAREST);
     this._pressure = this.createDoubleFBO(6, this._textureWidth, this._textureHeight, r.internalFormat, r.format, texType, gl.NEAREST);
   }
 
@@ -714,16 +714,16 @@ export class SwirlCursorComponent implements AfterViewInit, OnDestroy {
       }
     }
 
-    this._curlProgram!.bind();
-    gl.uniform2f(this._curlProgram!.uniforms['texelSize'] as WebGLUniformLocation, 1.0 / this._textureWidth, 1.0 / this._textureHeight);
-    gl.uniform1i(this._curlProgram!.uniforms['uVelocity'] as WebGLUniformLocation, this._velocity!.read[2]);
-    this._blit!(this._curl![1]);
+    this.curlProgram!.bind();
+    gl.uniform2f(this.curlProgram!.uniforms['texelSize'] as WebGLUniformLocation, 1.0 / this._textureWidth, 1.0 / this._textureHeight);
+    gl.uniform1i(this.curlProgram!.uniforms['uVelocity'] as WebGLUniformLocation, this._velocity!.read[2]);
+    this._blit!(this.curl![1]);
 
     this._vorticityProgram!.bind();
     gl.uniform2f(this._vorticityProgram!.uniforms['texelSize'] as WebGLUniformLocation, 1.0 / this._textureWidth, 1.0 / this._textureHeight);
     gl.uniform1i(this._vorticityProgram!.uniforms['uVelocity'] as WebGLUniformLocation, this._velocity!.read[2]);
-    gl.uniform1i(this._vorticityProgram!.uniforms['u_curl'] as WebGLUniformLocation, this._curl![2]);
-    gl.uniform1f(this._vorticityProgram!.uniforms['_curl'] as WebGLUniformLocation, this._config._curl);
+    gl.uniform1i(this._vorticityProgram!.uniforms['ucurl'] as WebGLUniformLocation, this.curl![2]);
+    gl.uniform1f(this._vorticityProgram!.uniforms['curl'] as WebGLUniformLocation, this._config.curl);
     gl.uniform1f(this._vorticityProgram!.uniforms['dt'] as WebGLUniformLocation, dt);
     this._blit!(this._velocity!.write[1]);
     this._velocity!.swap();
