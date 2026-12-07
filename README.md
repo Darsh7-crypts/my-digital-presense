@@ -1,11 +1,11 @@
 # 🚀 Angular Portfolio
 
-A modern, responsive portfolio website built with Angular 20, featuring server-side rendering (SSR) and a clean, professional design. This portfolio showcases professional experience, education, technical skills, achievements, and project highlights.
+A modern, responsive portfolio website built with Angular 22, featuring server-side rendering (SSR) and a clean, professional design. This portfolio showcases professional experience, education, technical skills, achievements, and project highlights.
 
-![Angular](https://img.shields.io/badge/Angular-20.0-red?style=flat-square&logo=angular)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue?style=flat-square&logo=typescript)
+![Angular](https://img.shields.io/badge/Angular-22-red?style=flat-square&logo=angular)
+![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue?style=flat-square&logo=typescript)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-purple?style=flat-square&logo=bootstrap)
-![Angular Material](https://img.shields.io/badge/Angular%20Material-20.1-blue?style=flat-square&logo=material-ui)
+![Angular Material](https://img.shields.io/badge/Angular%20Material-22.3-blue?style=flat-square&logo=material-ui)
 
 ## ✨ Features
 
@@ -41,7 +41,7 @@ src/
 
 ### Prerequisites
 
-- Node.js (version 18 or higher)
+- Node.js 22.22.3+, 24.15.0+, or 26.x
 - npm or yarn package manager
 - Angular CLI (optional, but recommended)
 
@@ -94,7 +94,7 @@ npm run serve:ssr:my-portfolio
 
 ## 🧪 Testing
 
-Run unit tests with Karma:
+Run unit tests with Jest:
 
 ```bash
 npm test
@@ -104,13 +104,13 @@ The project includes comprehensive test coverage for all components and services
 
 ## 🛠️ Tech Stack
 
-- **Frontend Framework**: Angular 20
-- **Language**: TypeScript 5.8
-- **UI Framework**: Angular Material 20.1 + Bootstrap 5.3
+- **Frontend Framework**: Angular 22
+- **Language**: TypeScript 6.0
+- **UI Framework**: Angular Material 22.3 + Bootstrap 5.3
 - **Styling**: CSS3 with component-scoped styles
 - **Build Tool**: Angular CLI
-- **Testing**: Jasmine + Karma
-- **SSR**: Angular Universal
+- **Testing**: Jest + jest-preset-angular
+- **SSR**: Angular SSR
 
 ## 📱 Responsive Design
 

@@ -1,9 +1,10 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-home',
   imports: [],
   templateUrl: './home.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './home.css'
 })
 export class Home implements OnInit, OnDestroy {

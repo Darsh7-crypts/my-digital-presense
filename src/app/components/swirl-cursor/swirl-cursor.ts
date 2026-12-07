@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ElementRef, ViewChild, OnDestroy } from '@angular/core';
+import { Component, AfterViewInit, ElementRef, ViewChild, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 
 interface Fluid_config {
   TEXTURE_DOWNSAMPLE: number;
@@ -70,6 +70,7 @@ class GLProgram {
 @Component({
   selector: 'app-swirl-cursor',
   templateUrl: './swirl-cursor.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrls: ['./swirl-cursor.css'],
 })
 export class SwirlCursorComponent implements AfterViewInit, OnDestroy {

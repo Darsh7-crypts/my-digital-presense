@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 interface ContactInfo {
   email: string;
@@ -9,7 +9,8 @@ interface ContactInfo {
 @Component({
   selector: 'app-contact',
   templateUrl: './contact.html',
-  styleUrl: './contact.css'
+  changeDetection: ChangeDetectionStrategy.Default,
+  styleUrls: ['./contact.css']
 })
 export class Contact {
   public readonly currentYear = new Date().getFullYear();

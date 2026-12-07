@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+
 
 interface EducationItem {
   id: number;
@@ -10,8 +10,9 @@ interface EducationItem {
 }
 @Component({
   selector: 'app-education',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './education.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './education.css'
 })
 export class Education {

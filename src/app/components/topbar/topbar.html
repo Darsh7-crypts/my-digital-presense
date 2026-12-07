@@ -1,17 +1,23 @@
 <div class="topbar">
   <button class="topbar-toggle-btn" (click)="toggleSlider()" [attr.aria-expanded]="sliderOpen" aria-label="Toggle navigation menu">
-    <span class="topbar-title" *ngIf="!sliderOpen">
-      Know Me
-      <svg class="topbar-arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M6 12h12M12 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </span>
-    <span class="close-icon" *ngIf="sliderOpen" aria-label="Close menu">&times;</span>
+    @if (!sliderOpen) {
+      <span class="topbar-title">
+        Know Me
+        <svg class="topbar-arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 12h12M12 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    }
+    @if (sliderOpen) {
+      <span class="close-icon" aria-label="Close menu">&times;</span>
+    }
   </button>
 </div>
 
 <div class="topbar-slider" [class.open]="sliderOpen">
-  <div class="topbar-slider-backdrop" *ngIf="sliderOpen" (click)="toggleSlider()"></div>
+  @if (sliderOpen) {
+    <div class="topbar-slider-backdrop" (click)="toggleSlider()"></div>
+  }
   <div class="topbar-slider-content">
     <div class="topbar-main-container">
       <!-- Contact Form Section -->

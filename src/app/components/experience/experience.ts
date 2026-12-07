@@ -1,11 +1,12 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+
 import { PortfolioDataService, ExperienceItem } from '../../services/portfolio-data';
 
 @Component({
   selector: 'app-experience',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './experience.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './experience.css'
 })
 export class Experience implements OnInit {

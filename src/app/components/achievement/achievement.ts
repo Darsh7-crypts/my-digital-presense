@@ -1,11 +1,12 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+
 import { PortfolioDataService, Achievement as AchievementType } from '../../services/portfolio-data';
 
 @Component({
   selector: 'app-achievement',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './achievement.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './achievement.css'
 })
 export class Achievement implements OnInit {

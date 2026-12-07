@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
+
+import { Component, OnInit, OnDestroy, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatButtonModule } from '@angular/material/button';
@@ -10,14 +10,14 @@ import { PortfolioDataService, Project } from '../../services/portfolio-data';
 @Component({
   selector: 'app-projects',
   imports: [
-    CommonModule, 
-    MatCardModule, 
-    MatChipsModule, 
-    MatButtonModule, 
-    MatIconModule, 
+    MatCardModule,
+    MatChipsModule,
+    MatButtonModule,
+    MatIconModule,
     MatBadgeModule
-  ],
+],
   templateUrl: './projects.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './projects.css'
 })
 export class Projects implements OnInit, OnDestroy {

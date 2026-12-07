@@ -45,9 +45,11 @@
   </button>
 
   <!-- Loading Spinner (optional) -->
-  <div class="loading-overlay" *ngIf="isLoading">
-    <div class="spinner">
-      <div class="spinner-inner"></div>
+  @if (isLoading) {
+    <div class="loading-overlay">
+      <div class="spinner">
+        <div class="spinner-inner"></div>
+      </div>
     </div>
-  </div>
+  }
 </div>

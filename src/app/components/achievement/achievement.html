@@ -2,38 +2,45 @@
 <section id="achievements" class="section">
   <h2>Achievements & Leadership</h2>
   <div class="achievement-tabs">
-    <button *ngFor="let category of categories"
-            class="tab-btn"
-            [class.active]="activeCategory === category"
-            (click)="activeCategory = category">
-      {{ category }}
-    </button>
+    @for (category of categories; track category) {
+      <button
+        class="tab-btn"
+        [class.active]="activeCategory === category"
+        (click)="activeCategory = category">
+        {{ category }}
+      </button>
+    }
   </div>
   <div class="achievements-container">
-    <div *ngFor="let achievement of getAchievementsByCategory(activeCategory); let i = index" 
-         class="achievement-card" 
-         [attr.data-index]="i">
-      
-      <div class="achievement-header">
-        <div class="achievement-topBar">       
-        <div class="achievement-icon">
-          {{ achievement.icon }}
-        </div>
-        <div class="achievement-title">
-          <h3>{{ achievement.title }}</h3>
-        <p class="achievement-date" *ngIf="achievement.category !== 'Leadership'">📅 {{ achievement.date }}</p>
-        </div>
-      </div>
-        <div class="issuer-info">
-          <span class="issuer">{{ achievement.issuer }}</span>
-          <span class="category">{{ achievement.category }}</span>
-        </div>
-        <div class="achievement-info">
-          <div class="achievement-description" *ngIf="achievement.description">
-            <pre>{{ achievement.description }}</pre>
+    @for (achievement of getAchievementsByCategory(activeCategory); track achievement; let i = $index) {
+      <div
+        class="achievement-card"
+        [attr.data-index]="i">
+        <div class="achievement-header">
+          <div class="achievement-topBar">
+            <div class="achievement-icon">
+              {{ achievement.icon }}
+            </div>
+            <div class="achievement-title">
+              <h3>{{ achievement.title }}</h3>
+              @if (achievement.category !== 'Leadership') {
+                <p class="achievement-date">📅 {{ achievement.date }}</p>
+              }
+            </div>
+          </div>
+          <div class="issuer-info">
+            <span class="issuer">{{ achievement.issuer }}</span>
+            <span class="category">{{ achievement.category }}</span>
+          </div>
+          <div class="achievement-info">
+            @if (achievement.description) {
+              <div class="achievement-description">
+                <pre>{{ achievement.description }}</pre>
+              </div>
+            }
           </div>
         </div>
       </div>
-    </div>
+    }
   </div>
 </section>

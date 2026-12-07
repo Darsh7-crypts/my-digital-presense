@@ -1,11 +1,12 @@
-import { CommonModule } from "@angular/common";
-import { Component } from "@angular/core";
+
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 
 @Component({
   selector: "app-topbar",
   templateUrl: "./topbar.html",
   styleUrls: ["./topbar.css"],
-  imports: [CommonModule]
+  changeDetection: ChangeDetectionStrategy.Default,
+  imports: []
 })
 export class Topbar {
   public sliderOpen = false;

@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+
 
 interface Skill {
   name: string;
@@ -15,9 +15,10 @@ interface SkillCategory {
 
 @Component({
   selector: 'app-skills',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './skills.html',
-  styleUrl: './skills.css'
+  changeDetection: ChangeDetectionStrategy.Default,
+  styleUrls: ['./skills.css']
 })
 export class Skills {
   public activeCategory: string = 'Frontend Development'; // Track active filter category

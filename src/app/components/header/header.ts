@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener } from '@angular/core';
+import { Component, OnInit, HostListener, ChangeDetectionStrategy } from '@angular/core';
 
 type SectionId = 'home' | 'experience' | 'projects' | 'skills' | 'education' | 'achievement' | 'contact';
 
@@ -6,6 +6,7 @@ type SectionId = 'home' | 'experience' | 'projects' | 'skills' | 'education' | '
   selector: 'app-header',
   imports: [],
   templateUrl: './header.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './header.css'
 })
 export class Header implements OnInit {

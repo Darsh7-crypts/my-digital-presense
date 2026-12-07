@@ -3,45 +3,50 @@
 
 
   <div class="section-header text-center">
-        <h2>Professional Experience</h2>
-  <p class="section-subtitle">Career milestones and key contributions</p>
-    </div>
+    <h2>Professional Experience</h2>
+    <p class="section-subtitle">Career milestones and key contributions</p>
+  </div>
 
   <div class="timeline-compact">
-    <div *ngFor="let job of experience; let i = index" 
-         class="timeline-item-compact" 
-         [attr.data-index]="i"
-         [class.expanded]="isExpanded(job.id)"
-         (click)="toggleAccordion(job.id)">
-      
-      <div class="job-header-compact">
-        <div class="job-title-container">
-          <h3>{{ job.jobTitle }}</h3>
-          <div class="period-badge">{{ job.period }}</div>
-        </div>
-        
-        <div class="company-info-compact">
-          <div class="company-container">
-            <span class="company-name">{{ job.company }}</span>
-            <span class="sub-company" *ngIf="job.id !== 1 && job.subCompany">(via {{ job.subCompany }})</span>
+    @for (job of experience; track job; let i = $index) {
+      <div
+        class="timeline-item-compact"
+        [attr.data-index]="i"
+        [class.expanded]="isExpanded(job.id)"
+        (click)="toggleAccordion(job.id)">
+        <div class="job-header-compact">
+          <div class="job-title-container">
+            <h3>{{ job.jobTitle }}</h3>
+            <div class="period-badge">{{ job.period }}</div>
           </div>
-          <span class="location">📍 {{ job.location }}</span>
+          <div class="company-info-compact">
+            <div class="company-container">
+              <span class="company-name">{{ job.company }}</span>
+              @if (job.id !== 1 && job.subCompany) {
+                <span class="sub-company">(via {{ job.subCompany }})</span>
+              }
+            </div>
+            <span class="location">📍 {{ job.location }}</span>
+          </div>
         </div>
-      </div>
-
-      <div class="job-content-compact" *ngIf="isExpanded(job.id)">
+        @if (isExpanded(job.id)) {
+          <div class="job-content-compact">
             <div class="achievements-compact">
-          <h5><span class="achievement-icon">🚀</span> Key Achievements</h5>
-          <ul class="achievement-list">
-            <li *ngFor="let detail of job.details; let j = index">
-              {{ detail }}
-            </li>
-          </ul>
+              <h5><span class="achievement-icon">🚀</span> Key Achievements</h5>
+              <ul class="achievement-list">
+                @for (detail of job.details; track detail; let j = $index) {
+                  <li>
+                    {{ detail }}
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+        }
+        <div class="accordion-indicator">
+          <span class="indicator-icon">{{ isExpanded(job.id) ? '−' : '+' }}</span>
         </div>
       </div>
-      <div class="accordion-indicator">
-        <span class="indicator-icon">{{ isExpanded(job.id) ? '−' : '+' }}</span>
-      </div>
-    </div>
+    }
   </div>
 </section>

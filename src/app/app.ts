@@ -1,5 +1,5 @@
-import { Component, OnInit, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, HostListener, ChangeDetectionStrategy } from '@angular/core';
+
 import { Contact } from './components/contact/contact';
 import { Projects } from './components/projects/projects';
 import { Home } from './components/home/home';
@@ -14,7 +14,6 @@ import { SwirlCursorComponent } from "./components/swirl-cursor/swirl-cursor";
 @Component({
   selector: 'app-root',
   imports: [
-    CommonModule,
     Contact,
     Home,
     Projects,
@@ -27,6 +26,7 @@ import { SwirlCursorComponent } from "./components/swirl-cursor/swirl-cursor";
     SwirlCursorComponent
 ], 
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.Default,
   styleUrl: './app.css'
 })
 export class App implements OnInit {
